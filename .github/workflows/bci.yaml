@@ -3,9 +3,6 @@ name: "Build container image"
 env:
   NAME: "bci"
   REGISTRY: "quay.io/operatement"
-  # BASEIMAGE: "quay.io/fedora-ostree-desktops/silverblue:43"
-  # Temporary switch to quay.io/fedora/fedora-silverblue:43
-  # BASEIMAGE: "quay.io/fedora/fedora-silverblue:43"
 
 on:
 
@@ -25,14 +22,8 @@ on:
 
   schedule:
     - cron: '0 4 * * *'
-    # - cron: '30 13 * * *'
 
   workflow_dispatch:
-    inputs:
-      version:
-        description: 'Override version'
-        required: false
-        default: ''
 
 permissions: read-all
 

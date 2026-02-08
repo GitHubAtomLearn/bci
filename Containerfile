@@ -3,7 +3,7 @@
 # First, build the application in the `/bci` directory
 
 # FROM docker.io/alpine AS builder
-FROM quay.io/fedora/fedora-minimal:43 AS builder
+FROM quay.io/fedora/fedora-minimal:44 AS builder
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
@@ -52,7 +52,7 @@ RUN --mount=type=bind,source=uv.lock,target=uv.lock,relabel=shared \
 # Then, use a final image without uv
 
 # FROM docker.io/alpine
-FROM quay.io/fedora/fedora-minimal:43
+FROM quay.io/fedora/fedora-minimal:44
 
 # Install rpm-ostree in the container
 # --setopt=install_weak_deps=False \
